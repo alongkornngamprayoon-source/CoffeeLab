@@ -1,0 +1,749 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=1.0, user-scalable=no">
+<title>Coffee Roast Lab — เครื่องมือบันทึกงานกาแฟ</title>
+<!-- ทำให้เปิดแบบแอปเต็มจอเมื่อ Add to Home Screen -->
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Coffee Roast Lab">
+<meta name="theme-color" content="#211B17">
+<link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAgAAAAIACAIAAAB7GkOtAAAOEElEQVR4nO3dy3EcRxaG0dYEFwyZI1fkh4wZP+TK2DQLMEgQQAP1yOf9z9krAl2Veb/qrGbojz+/f38AkOc/s/8AAOYQAIBQAgAQSgAAQgkAQCgBAAglAAChBAAglAAAhBIAgFACABBKAABCCQBAKAEACCUAAKEEACCUAACEEgCAUAIAEEoAAEIJAEAoAQAIJQAAoQQAIJQAAIQSAIBQAgAQSgAAQgkAQCgBAAglAAChBAAglAAAhBIAgFACABBKAABCCQBAKAEACCUAAKEEACCUAACEEgCAUAIAEEoAAEIJAEAoAQAIJQAAoQQAIJQAAIQSAIBQAgAQSgAAQgkAQCgBAAglAAChBAAglAAAhBIAgFACABBKAABCCQBAKAEACCUAAKEEACCUAACE+jb7D4C+/vffv+/853/982+rvwRW88ef37/P/huggZuD/ixhoAABYEuDx/0RksB2BIBtLDj0nxEDtiAALG2jof+MGLAsAWBFBeb+e0rAagSAhZSc++8pAYsQAOYLmfvvKQFzCQDTxM7995SAKQSACYz+D8kAgwkA45j7BykBYwgAIxj9F8gAvQkAfRn9N8kA/QgAvRj9DckAPQgA7Rn9ncgAbQkALRn9A8gArQgAbRj9g8kA9/k/gtGA6T+ea859vgFwyxZj6K9//t3i77zGVwEuEwAu2mikvh+RG/3xB8kAFwgAV+w1QD8fjnt9lk9oAGcJAOdsNy7PjsXtPuAbMsBxAsAJOw7HmwMx8COT49vsP4A97DgHY73cLBngS34GytdM/x25a3zJNwA+Ez5Edv/4vgrwOd8AeGr38ccL95FnBICP1ZgaHn5f1LibNOcIiLcMi5IcB/GebwD8xvSvzf3lNQHgF9MhgbvMTwLAD+bCG4UvSOGPxikCwONhIuRxx3l4CUzhQeCF5+e8FsY3gGiFpz8HWQPJBCCXnc8LKyGWAISy53nNesgkAIns9i8FXqLAj4wAxLHPecbaSCMAWXJ2uB+3XJOzQngIQBR7myOskxwCkMKu5jirJYQARLCfT3G5Hi5CBgGoz07mGiunPAEoLnMPewPcSub6ySEAldm93GcVFSYAZdm3tGItVSUANdmxtGVFlSQABdmrd7h6z7gy9QhANXYp/VhdxQgA1fgJEBwkAKV4QKM3a6wSAajDzmQMK60MASjCnmQk660GAajAbmzFlTzOtSpAALZnHzKLtbc7AaAUPwGC4wRgbx7BmMsK3JoAbMzeYwXW4b4EYFd2HeuwGjclAPCDKUYaAdiSUfUhb4AnsiZ3JAD7sdNYk5W5HQHYjD3GyqzPvQgAQCgB2InHq35c21ZcyY0IwDbsK3Zhre5CACjCT4DgLAHYg0cq9mLFbkEANmAvsSPrdn0CABBKAFbnMWoAF7kTF3ZxArA0+4fdWcMrEwAq8BMguEAA1uXRiRqs5GUJAEAoAViUhyYqsZ7XJAArsltGcrXHcJ0XJAAAoQRgOR6UzvIToF1Y26sRAIBQArAWj0jUZoUvRQCIZh6RTAAWYhiRwDpfhwCwN2+A4TIBWIXHInJY7YsQgCXYD6Sx5lcgAAChBGA+j0KzuPJzuf7TCQBAKAGYzEPQHX4CtDvrfy4BAAglADN5/AG7YCIBAAglAITy4AkCMI0BBC/shVkEgF35CRDcJABzeOSB1+yIKQQAIJQATOBhB96zL8YTAIBQAjCaxxx4xu4YTAAAQgkAofyKFARgKN9w4XP2yEgCwK5MCrhJAMYxsFbjFGhNdsowAgAQSgDYmEdFuEMABjGq1uQUaE32yxgCABBKAABCCcAIvs/249pW5c4OIACk8xqAWAIAEEoAuvNNtjdXuCp3tjcBAKdAhBIAgFAC0JfvsGO4zlW5s10JADweToGIJAAAoQSgI99e4T77qB8BoAhjAs4SAPjBawDSCEAvHkihFbupEwGgDmMCThEA+MUpEFEEoAuPotCWPdWDAFCKMQHHCQD8xikQOQQAIJQAtOcUAnqws5oTAKoxJuAgAYC3vAYghAAAhBKAxpw/rMBdqMqdbUsA4ANOgUggAAChBICanBXAlwQAPuYUiPIEoCVPndCbXdaQAACEEgDK8qgInxMAeMprAGoTgGY8b8IY9lorAkBlJgV8QgDgM06BKEwAAEIJAMU5BYJnBAC+4BSIqgSgDY+ZMJId14QAAIQSAOrztAgfEgD4mtcAlCQAAKEEgAhOgeA9AWjAcEngFGg19t19AgAQSgBI4YER3hAAOMopEMUIAEAoAQAIJQAE8RoAXhMAOMFrACoRgLs8VMIsdt9NAkAWIwN+EgA4xykQZQgAQCgBII5TIHghAHCaUyBqEACAUAIAEEoASOQ1ADwEAK7xGoACBAAglADc4iRhX+5dDe7jHQIAFzkFYncCABBKAMh18/TA4QO7EwCAUAIAEEoAAEIJAEAoASDXzd9x+hkouxMAgFACABf5GSi7EwBCOcABAQAIJQBwhfMfChAAEjn/gYcAAMQSAIBQAgCneQFADQJAHC8A4IUAAIQSADjH+Q9lCABZnP/ATwIAEEoA4ATnP1QiAARx/gOvCQBAKAEACCUAcJQXABQjAKTwAgDeEACAUAIAhzj/oR4BuMWpwi7cqarc2TsEACCUAMDXnP9QkgBQn1MC+JAAAIQSAIBQAgBf8AKAqgSA4rwAgGcEACCUAMBnnP9QmABQmfMf+IQA3GXEwCx2300CAE85/6E2AaAsj4fwOQEACCUAAKEEAD7mBQDlCQA1eQEAXxIAgFAC0ICHzXqc/6zPvrtPACjIaIAjBAAglADAW85/CCEAVOP8Bw4SAIBQAtCGp04YyY5rQgDgN14AkEMAKMWDIRwnAAChBAB+cf5DFAGgDuc/cIoANGP6wBj2WisCAD84/yGNAFCEp0I4SwAAQglASx5CoTe7rCEBgMfDCwAiCQAVeCqECwQAIJQAgPMfQglAY84ixnPNc7jXbQkAQCgBIJ3zH2IJAHtzJgCXCUB7RhL0YGc1JwAAoQSAaF4AkEwA2JgzAbhDALowmKAte6oHASCX8x/CCQC78kgINwlAL8YTtGI3dSIAhHL+AwIAEEoAOvK9Fe6zj/oRAIBQAkAiLwDgIQC9+fa6JvdlF+5UVwIAEEoA2JVjHLhJALrzHRausXd6EwCAUAIAEEoARvBNFs6yawYQAEKZLyAAAKEEYBDPmz34JWhV9ssYAgAQSgAAQgnAOL7VwhF2yjACABBKAIbyaLMUt2NBbspIAgAQSgDYm1+CwmUCMJpvuPCM3TGYAACEEoAJPObAe/bFeAIAEEoA5vCwA6/ZEVMIANHMHZIJwDRGTyt+Cbo7e2EWAQAIJQAAoQRgJt98wS6YSAAAQgnAZB5/SGb9zyUApDODiCUA8xlAZLLypxMAKvBPAeACAViCRyHSWPMrEIBV2A/ksNoXIQAAoQRgIR6LSGCdr0MAwEgilACsxSSiNit8KQJAEX4JCmcJwHI8IlGVtb0aAQAIJQAr8qBEPVb1ggRgUXYLlVjPaxIAeDxMKCIJwLqMJGqwkpclANThl6BwigAszaMTu7OGVyYAq7N/2JfVuzgBAAglABvwGMWOrNv1CcAe7KUBXOSGXMwtCABAKAHYhkeqI/wSdAXW6i4EYCf2FeuzSjciAAChBGAzHq9YmfW5FwHYjz3GmqzM7QjAluy0TlzYy1y6HQkAQCgB2JUHrmf8EnQ8q3FTArAxu44VWIf7EoC92XvMZQVuTQAAQgnA9jyCMYu1tzsBqMA+bMjFPMiFKkAAirAbGcl6q0EA6rAnf/JL0K6stDIEoBQ7k96ssUoEACCUAFTjAY1+rK5iBKAgu5QerKt6BKAme5W2rKiSBKAsO/Yyl+4NF6QqAagsed/6JWgryauoPAEozu7lDuunNgGozx7mGiunPAGIYCdzljWTQABS2M8cZ7WEEIAgdjVHWCc5BCCLvX1Q7IWK/eCZBCCOHc4z1kYaAUgUss/9U4BTQlYFrwlAKLud16yHTAKQy57nhZUQSwCi2flYA8m+zf4DmOxl/zsuD2T04xsAj4dZ8JHa16T2p+MgAeAHEyGHe80LAeCXenPB0dZ79e4ylwkAvzEdanN/ec1LYN7yWrgko5/3fAPgY+ZFJe4mHxIAnjI1anAfeeaPP79/n/03sLqtj4Nujr/kz055vgHwNXNkR+4aX/INgBM2fRy+Mwp3/MhGPwf5BsAJJsv63COO8zNQzqn3I9Eyn8Xo5ywB4Iq//vl3r7m51197genPBd4BcEv5wbo+o5/LBIAGZGAKo5+bvASmAZNoPNec+3wDoCVfBQYw+mlFAGhPBjox+mlLAOhFBhoy+ulBAOhLBm4y+ulHABhBBi4w+ulNABhHBg4y+hlDAJhACT5k7jOYADCNDPxk9DOFADBfbAnMfeYSABYSUgJzn0UIACsqWQJzn9UIAEsrUAJzn2UJANvYKAaGPlsQALa0YAwMfbYjABQxOAnGPQUIAMXdDINBT2ECABDK/xEMIJQAAIQSAIBQAgAQSgAAQgkAQCgBAAglAAChBAAglAAAhBIAgFACABBKAABCCQBAKAEACCUAAKEEACCUAACEEgCAUAIAEEoAAEIJAEAoAQAIJQAAoQQAIJQAAIQSAIBQAgAQSgAAQgkAQCgBAAglAAChBAAglAAAhBIAgFACABBKAABCCQBAKAEACCUAAKEEACCUAACEEgCAUAIAEEoAAEIJAEAoAQAIJQAAoQQAIJQAAIQSAIBQAgAQSgAAQgkAQCgBAAglAAChBAAglAAAhBIAgFACABBKAABCCQBAKAEACCUAAKH+D/0PWCYbQHvSAAAAAElFTkSuQmCC">
+<link rel="icon" type="image/png" href="data:image/png;base64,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">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<script>
+// สร้าง manifest.json แบบไดนามิก เพื่อให้ Android Chrome เสนอ "ติดตั้งแอป"
+(function(){
+  try{
+    const iconHref=document.querySelector('link[rel="apple-touch-icon"]').href;
+    const manifest={
+      name:"Coffee Roast Lab", short_name:"Roast Lab",
+      start_url:".", display:"standalone",
+      background_color:"#211B17", theme_color:"#211B17",
+      icons:[{src:iconHref, sizes:"512x512", type:"image/png"}]
+    };
+    const blob=new Blob([JSON.stringify(manifest)],{type:"application/json"});
+    const link=document.createElement('link');
+    link.rel="manifest"; link.href=URL.createObjectURL(blob);
+    document.head.appendChild(link);
+  }catch(e){}
+})();
+</script>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#161210; --panel:#211B17; --panel2:#2A221C; --line:#3A2F26;
+  --text:#F0E7DC; --muted:#9C8B7A; --copper:#D89A5B; --copper-dim:#8A6338;
+  --water:#7FB4C9; --green:#8FBF7F; --red:#C97B6B;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{background:var(--bg);color:var(--text);font-family:"IBM Plex Sans Thai","Sukhumvit Set","Thonburi",sans-serif;min-height:100vh;display:flex;justify-content:center;padding:16px 14px 60px}
+.app{width:100%;max-width:440px}
+header{margin-bottom:14px}
+.eyebrow{font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.22em;color:var(--copper);text-transform:uppercase;margin-bottom:4px}
+h1{font-size:21px;font-weight:600}
+.sub{color:var(--muted);font-size:12.5px;margin-top:2px}
+
+.tabs{display:flex;gap:6px;margin:14px 0}
+.tab{flex:1;background:var(--panel);border:1px solid var(--line);color:var(--muted);border-radius:12px;padding:10px 4px;font-size:13.5px;font-family:inherit;cursor:pointer;text-align:center}
+.tab.on{background:rgba(216,154,91,.12);border-color:var(--copper);color:var(--copper);font-weight:500}
+
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:12px}
+.card h2{font-size:15px;font-weight:600;margin-bottom:12px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+.field{margin-bottom:10px}
+.field label{display:block;font-size:12px;color:var(--muted);margin-bottom:4px}
+.field input,.field select,.field textarea{width:100%;background:var(--panel2);border:1px solid var(--line);border-radius:9px;color:var(--text);padding:10px;font-size:14px;font-family:inherit}
+.field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--copper)}
+textarea{resize:vertical;min-height:56px}
+.mono{font-family:"IBM Plex Mono",monospace}
+
+.calc-line{background:var(--panel2);border:1px dashed var(--copper-dim);border-radius:10px;padding:10px 12px;font-size:13px;margin:10px 0;display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px}
+.calc-line b{font-family:"IBM Plex Mono",monospace;color:var(--copper);font-weight:500}
+
+.slider-row{display:flex;align-items:center;gap:10px;margin-bottom:9px}
+.slider-row label{font-size:12.5px;color:var(--muted);width:86px;flex-shrink:0}
+.slider-row input[type=range]{flex:1;appearance:none;-webkit-appearance:none;height:4px;border-radius:2px;background:var(--line);outline:none}
+.slider-row input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;border-radius:50%;background:var(--copper);border:4px solid var(--bg);cursor:pointer}
+.slider-row output{font-family:"IBM Plex Mono",monospace;font-size:13px;color:var(--copper);width:38px;text-align:right}
+.score-total{text-align:center;padding:12px;background:var(--panel2);border-radius:10px;margin:12px 0}
+.score-total .num{font-family:"IBM Plex Mono",monospace;font-size:38px;color:var(--copper);font-weight:500;line-height:1.1}
+.score-total .lbl{font-size:12px;color:var(--muted)}
+
+.verdict{display:flex;gap:8px;margin-bottom:10px}
+.v-btn{flex:1;background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:10px 4px;color:var(--muted);font-size:13px;font-family:inherit;cursor:pointer;text-align:center}
+.v-btn.on-sour{border-color:#C9B36B;color:#C9B36B;background:rgba(201,179,107,.1)}
+.v-btn.on-ok{border-color:var(--green);color:var(--green);background:rgba(143,191,127,.1)}
+.v-btn.on-bitter{border-color:var(--red);color:var(--red);background:rgba(201,123,107,.1)}
+
+.btn{border:none;border-radius:12px;padding:13px;font-size:15px;font-weight:500;font-family:inherit;cursor:pointer;width:100%}
+.btn:active{transform:scale(.98)}
+.btn-main{background:var(--copper);color:#1A130D}
+.btn-ghost{background:var(--panel2);color:var(--muted);border:1px solid var(--line)}
+.btn-row{display:flex;gap:8px;margin-top:4px}
+
+.rec{background:var(--panel2);border:1px solid var(--line);border-radius:11px;padding:12px;margin-bottom:8px}
+.rec-top{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:4px}
+.rec-title{font-weight:500;font-size:14px}
+.rec-date{font-family:"IBM Plex Mono",monospace;font-size:11px;color:var(--muted)}
+.rec-body{font-size:12.5px;color:var(--muted);line-height:1.7}
+.rec-body b{color:var(--copper);font-family:"IBM Plex Mono",monospace;font-weight:500}
+.rec-del{background:none;border:none;color:var(--muted);font-size:12px;cursor:pointer;padding:4px 0 0;font-family:inherit;text-decoration:underline}
+.empty{text-align:center;color:var(--muted);font-size:13px;padding:18px 0}
+.count-badge{font-family:"IBM Plex Mono",monospace;font-size:12px;color:var(--muted)}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--copper);color:#1A130D;padding:10px 20px;border-radius:20px;font-size:14px;font-weight:500;opacity:0;transition:opacity .3s;pointer-events:none;z-index:99}
+.toast.show{opacity:1}
+.hidden{display:none}
+
+/* ---- Temp log / RoR ---- */
+.templog{margin:4px 0 12px;border-top:1px dashed var(--line);padding-top:12px}
+.templog-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.templog-head label{font-size:12.5px;color:var(--muted);font-weight:500}
+.unit-toggle{display:flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.unit-toggle button{background:var(--panel2);border:none;color:var(--muted);padding:6px 12px;font-size:12.5px;font-family:inherit;cursor:pointer}
+.unit-toggle button.on{background:rgba(216,154,91,.15);color:var(--copper)}
+.tl-grid{display:grid;grid-template-columns:52px 1fr 92px;gap:8px;align-items:center;margin-bottom:6px}
+.tl-header{font-size:11px;color:var(--muted);margin-bottom:4px}
+.tl-header span:last-child{text-align:right}
+.tl-min{font-family:"IBM Plex Mono",monospace;font-size:13px;color:var(--muted)}
+.tl-grid input{background:var(--panel2);border:1px solid var(--line);border-radius:8px;color:var(--text);padding:8px 10px;font-size:14px;font-family:"IBM Plex Mono",monospace;width:100%}
+.tl-grid input:focus{outline:none;border-color:var(--copper)}
+.tl-ror{font-family:"IBM Plex Mono",monospace;font-size:13px;text-align:right;color:var(--water)}
+.tl-ror.neg{color:var(--red)}
+#tl-chart{width:100%;height:160px;margin-top:10px;display:none}
+.tl-hint{font-size:11.5px;color:var(--muted);margin-top:6px;line-height:1.6}
+
+/* ---- Live Roast Mode ---- */
+.lv-timer-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.lv-timer{font-family:"IBM Plex Mono",monospace;font-size:46px;font-weight:500;line-height:1;letter-spacing:.02em;transition:color .2s}
+.lv-timer.flash{color:var(--copper)}
+.lv-ror-box{text-align:right}
+.lv-ror{font-family:"IBM Plex Mono",monospace;font-size:26px;color:var(--water);line-height:1.1}
+.lv-ror.neg{color:var(--red)}
+.lv-ror-lbl{font-size:11px;color:var(--muted)}
+.lv-input-row{display:flex;gap:8px}
+.lv-input-row input{flex:1;background:var(--panel2);border:1px solid var(--line);border-radius:10px;color:var(--text);padding:12px;font-size:22px;text-align:center;font-family:"IBM Plex Mono",monospace}
+.lv-input-row input:focus{outline:none;border-color:var(--copper)}
+.btn:disabled{opacity:.35;cursor:default}
+#lv-chart{width:100%;height:170px;margin-top:10px;display:none}
+.lv-ctl{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.lv-ctl-item{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:8px 10px}
+.lv-ctl-lbl{display:block;font-size:11.5px;color:var(--muted);margin-bottom:5px}
+.lv-step{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.lv-step button{background:var(--panel);border:1px solid var(--line);border-radius:8px;color:var(--text);width:38px;height:36px;font-size:18px;cursor:pointer;font-family:inherit}
+.lv-step button:active{border-color:var(--copper);color:var(--copper)}
+.lv-step span{font-family:"IBM Plex Mono",monospace;font-size:17px;color:var(--copper)}
+.lv-ctl-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:5px}
+.lv-ctl-top select{background:var(--panel);border:1px solid var(--line);border-radius:7px;color:var(--muted);font-size:11px;padding:3px 5px;font-family:inherit}
+.lv-air-seg{display:flex;gap:5px}
+.lv-air-seg button{flex:1;background:var(--panel);border:1px solid var(--line);border-radius:8px;color:var(--muted);height:36px;font-size:14px;font-family:"IBM Plex Mono",monospace;cursor:pointer}
+.lv-air-seg button.on{border-color:var(--copper);color:var(--copper);background:rgba(216,154,91,.12)}
+</style>
+</head>
+<body>
+<div class="app">
+<header>
+  <div class="eyebrow">Roast · Cupping · Espresso</div>
+  <h1>Coffee Roast Lab</h1>
+  <div class="sub">เครื่องมือบันทึกและวิเคราะห์งานกาแฟ</div>
+</header>
+
+<div class="tabs">
+  <button class="tab on" data-t="roast">🔥 คั่ว</button>
+  <button class="tab" data-t="cup">🥄 Cupping</button>
+  <button class="tab" data-t="esp">☕ Espresso</button>
+</div>
+
+<!-- ============ ROAST ============ -->
+<section id="pane-roast">
+  <div class="card">
+    <div class="rec-top" style="margin-bottom:10px"><h2 style="margin:0">⏱ Live Roast</h2><span class="count-badge" id="lv-state">พร้อมเริ่ม</span></div>
+    <div class="lv-timer-row">
+      <div class="lv-timer" id="lv-timer">0:00</div>
+      <div class="lv-ror-box"><div class="lv-ror" id="lv-ror">—</div><div class="lv-ror-lbl">RoR °/นาที</div></div>
+    </div>
+    <div class="lv-input-row">
+      <input id="lv-temp" type="number" inputmode="decimal" placeholder="อุณหภูมิ">
+      <button class="btn btn-main" id="lv-log" style="width:auto;padding:13px 20px">บันทึกจุด</button>
+    </div>
+    <div class="btn-row" style="margin-top:10px">
+      <button class="btn btn-main" id="lv-start">▶ Start</button>
+      <button class="btn btn-ghost" id="lv-fc" disabled>FC</button>
+      <button class="btn btn-ghost" id="lv-drop" disabled>■ Drop</button>
+    </div>
+    <div class="lv-ctl">
+      <div class="lv-ctl-item">
+        <div class="lv-ctl-top"><span class="lv-ctl-lbl" style="margin:0">🔥 ไฟ (Gas)</span>
+          <select id="lv-gasmode"><option value="pct">%</option><option value="lv">Level</option><option value="kpa">kPa</option></select></div>
+        <div class="lv-step"><button data-c="gas" data-d="-1">−</button><span id="lv-gas">70%</span><button data-c="gas" data-d="1">＋</button></div>
+      </div>
+      <div class="lv-ctl-item">
+        <span class="lv-ctl-lbl">💨 ลม (Air)</span>
+        <div class="lv-air-seg"><button data-a="0">0</button><button data-a="50" class="on">50</button><button data-a="100">100</button></div>
+      </div>
+    </div>
+    <canvas id="lv-chart"></canvas>
+    <div class="tl-hint">กรอกอุณหภูมิ charge แล้วกด <b style="color:var(--copper)">Start</b> — เวลาเริ่มเดินพร้อมบันทึกจุดแรกทันที · เสียงเตือนทุก 15 วิ (หลัง FC ถี่ขึ้นเป็นทุก 10 วิ) ให้กรอกอุณหภูมิแล้วกด Enter · กด <b style="color:var(--copper)">Drop</b> ตอนปล่อยเมล็ด = หยุดเวลา + บันทึก drop temp · ทุกค่าเติมลงฟอร์มด้านล่างให้อัตโนมัติ</div>
+  </div>
+  <div class="card">
+    <h2>บันทึกการคั่ว</h2>
+    <div class="grid2">
+      <div class="field"><label>ชื่อเมล็ด / ล็อต</label><input id="r-bean" placeholder="เช่น Doi Chang Natural"></div>
+      <div class="field"><label>วันที่</label><input id="r-date" type="date"></div>
+    </div>
+    <div class="grid3">
+      <div class="field"><label>น้ำหนักเข้า (g)</label><input id="r-in" type="number" inputmode="decimal" placeholder="250"></div>
+      <div class="field"><label>น้ำหนักออก (g)</label><input id="r-out" type="number" inputmode="decimal" placeholder="212"></div>
+      <div class="field"><label>Charge temp (°C)</label><input id="r-charge" type="number" inputmode="decimal" placeholder="200"></div>
+    </div>
+    <div class="grid2">
+      <div class="field"><label>First crack (นาที:วิ)</label><input id="r-fc" placeholder="8:30" class="mono"></div>
+      <div class="field"><label>Drop (นาที:วิ)</label><input id="r-drop" placeholder="10:45" class="mono"></div>
+    </div>
+    <div class="grid2">
+      <div class="field"><label>Drop temp (°C)</label><input id="r-droptemp" type="number" inputmode="decimal" placeholder="205"></div>
+      <div class="field"><label>ระดับการคั่ว</label>
+        <select id="r-level"><option>Light</option><option>Light-Medium</option><option selected>Medium</option><option>Medium-Dark</option><option>Dark</option></select>
+      </div>
+    </div>
+    <div class="calc-line" id="r-calc"><span>Weight loss: <b>—</b></span><span>DTR: <b>—</b></span></div>
+
+    <div class="templog">
+      <div class="templog-head">
+        <label>🌡️ อุณหภูมิรายนาที (Bean Temp)</label>
+        <div class="unit-toggle"><button id="u-c" class="on">°C</button><button id="u-f">°F</button></div>
+      </div>
+      <div class="tl-grid tl-header"><span>นาที</span><span>อุณหภูมิ</span><span>RoR (°/นาที)</span></div>
+      <div id="tl-rows"></div>
+      <button class="btn btn-ghost" id="tl-add" type="button" style="margin:6px 0 2px;padding:10px">＋ เพิ่มนาทีถัดไป</button>
+      <canvas id="tl-chart"></canvas>
+      <div class="tl-hint">พิมพ์อุณหภูมิแต่ละนาที ระบบคำนวณ RoR ให้ทันที · เส้นทึบ = อุณหภูมิ · เส้นประ = RoR · ค่าติดลบ (turning point) จะแสดงสีแดง</div>
+    </div>
+
+    <div class="field"><label>โน้ต</label><textarea id="r-note" placeholder="สี กลิ่น ปัญหาที่เจอ สิ่งที่จะปรับครั้งหน้า..."></textarea></div>
+    <button class="btn btn-main" id="r-save">บันทึกการคั่ว</button>
+  </div>
+  <div class="card">
+    <div class="rec-top"><h2>ประวัติการคั่ว</h2><span class="count-badge" id="r-count"></span></div>
+    <div id="r-list"><div class="empty">ยังไม่มีบันทึก</div></div>
+    <div class="btn-row"><button class="btn btn-ghost" id="r-export">⬇ Export CSV (เปิดใน Excel)</button></div>
+  </div>
+</section>
+
+<!-- ============ CUPPING ============ -->
+<section id="pane-cup" class="hidden">
+  <div class="card">
+    <h2>ฟอร์ม Cupping (แนว SCA)</h2>
+    <div class="grid2">
+      <div class="field"><label>ตัวอย่าง / ล็อต</label><input id="c-sample" placeholder="เช่น Sample A — Honey"></div>
+      <div class="field"><label>วันที่</label><input id="c-date" type="date"></div>
+    </div>
+    <div id="c-sliders"></div>
+    <div class="score-total"><div class="num" id="c-total">60.00</div><div class="lbl">คะแนนรวม / 100</div></div>
+    <div class="field"><label>โน้ตรสชาติ</label><textarea id="c-note" placeholder="fruity, floral, defect ที่เจอ..."></textarea></div>
+    <button class="btn btn-main" id="c-save">บันทึกผล Cupping</button>
+  </div>
+  <div class="card">
+    <div class="rec-top"><h2>ประวัติ Cupping</h2><span class="count-badge" id="c-count"></span></div>
+    <div id="c-list"><div class="empty">ยังไม่มีบันทึก</div></div>
+    <div class="btn-row"><button class="btn btn-ghost" id="c-export">⬇ Export CSV (เปิดใน Excel)</button></div>
+  </div>
+</section>
+
+<!-- ============ ESPRESSO ============ -->
+<section id="pane-esp" class="hidden">
+  <div class="card">
+    <h2>Espresso Test / Dial-in</h2>
+    <div class="grid2">
+      <div class="field"><label>เมล็ด / ล็อต</label><input id="e-bean" placeholder="เช่น House Blend #4"></div>
+      <div class="field"><label>วันที่</label><input id="e-date" type="date"></div>
+    </div>
+    <div class="grid3">
+      <div class="field"><label>Dose (g)</label><input id="e-dose" type="number" inputmode="decimal" placeholder="18"></div>
+      <div class="field"><label>Yield (g)</label><input id="e-yield" type="number" inputmode="decimal" placeholder="36"></div>
+      <div class="field"><label>เวลา (วิ)</label><input id="e-time" type="number" inputmode="decimal" placeholder="28"></div>
+    </div>
+    <div class="grid2">
+      <div class="field"><label>เบอร์บด</label><input id="e-grind" placeholder="เช่น 3.5"></div>
+      <div class="field"><label>อุณหภูมิ (°C)</label><input id="e-temp" type="number" inputmode="decimal" placeholder="93"></div>
+    </div>
+    <div class="calc-line" id="e-calc"><span>Ratio: <b>—</b></span><span>Flow: <b>—</b> g/s</span></div>
+    <label style="font-size:12px;color:var(--muted);display:block;margin-bottom:6px">ผลรสชาติ</label>
+    <div class="verdict">
+      <button class="v-btn" data-v="เปรี้ยว">เปรี้ยว<br><small>under</small></button>
+      <button class="v-btn" data-v="สมดุล">สมดุล ✓<br><small>balanced</small></button>
+      <button class="v-btn" data-v="ขม">ขม<br><small>over</small></button>
+    </div>
+    <div class="field"><label>โน้ต</label><textarea id="e-note" placeholder="crema, body, สิ่งที่จะปรับ shot ต่อไป..."></textarea></div>
+    <button class="btn btn-main" id="e-save">บันทึก Shot</button>
+  </div>
+  <div class="card">
+    <div class="rec-top"><h2>ประวัติ Shot</h2><span class="count-badge" id="e-count"></span></div>
+    <div id="e-list"><div class="empty">ยังไม่มีบันทึก</div></div>
+    <div class="btn-row"><button class="btn btn-ghost" id="e-export">⬇ Export CSV (เปิดใน Excel)</button></div>
+  </div>
+</section>
+
+<div class="toast" id="toast">บันทึกแล้ว ✓</div>
+</div>
+
+<script>
+const $=id=>document.getElementById(id);
+const todayStr=()=>new Date().toISOString().slice(0,10);
+['r-date','c-date','e-date'].forEach(id=>$(id).value=todayStr());
+
+/* ---------- storage: ใช้ window.storage ใน Claude, localStorage เมื่อเปิดเป็นไฟล์ ---------- */
+const store={
+  async load(key){
+    try{
+      if(window.storage){const r=await window.storage.get(key);return r?JSON.parse(r.value):[]}
+    }catch(e){return []}
+    try{const v=localStorage.getItem(key);return v?JSON.parse(v):[]}catch(e){return []}
+  },
+  async save(key,arr){
+    const v=JSON.stringify(arr);
+    try{if(window.storage){await window.storage.set(key,v);return}}catch(e){}
+    try{localStorage.setItem(key,v)}catch(e){}
+  }
+};
+let DB={roasts:[],cups:[],shots:[]};
+
+function toast(msg){const t=$('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),1600)}
+function esc(s){return String(s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+function parseMinSec(s){ if(!s)return null; const m=String(s).split(':'); if(m.length===2){const v=parseInt(m[0])*60+parseInt(m[1]); return isNaN(v)?null:v} const v=parseFloat(s); return isNaN(v)?null:Math.round(v*60)}
+function fmtSec(x){return Math.floor(x/60)+':'+String(x%60).padStart(2,'0')}
+function dlCSV(name,rows){
+  const csv='\uFEFF'+rows.map(r=>r.map(c=>'"'+String(c==null?'':c).replace(/"/g,'""')+'"').join(',')).join('\n');
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));
+  a.download=name; a.click();
+}
+
+/* ---------- tabs ---------- */
+document.querySelectorAll('.tab').forEach(t=>t.addEventListener('click',()=>{
+  document.querySelectorAll('.tab').forEach(x=>x.classList.remove('on'));
+  t.classList.add('on');
+  ['roast','cup','esp'].forEach(p=>$('pane-'+p).classList.toggle('hidden',p!==t.dataset.t));
+}));
+
+/* ---------- ROAST ---------- */
+function rCalc(){
+  const i=parseFloat($('r-in').value), o=parseFloat($('r-out').value);
+  const fc=parseMinSec($('r-fc').value), dr=parseMinSec($('r-drop').value);
+  let loss='—', dtr='—';
+  if(i>0&&o>0) loss=((i-o)/i*100).toFixed(1)+'%';
+  if(fc&&dr&&dr>fc) dtr=((dr-fc)/dr*100).toFixed(1)+'% ('+fmtSec(dr-fc)+')';
+  $('r-calc').innerHTML='<span>Weight loss: <b>'+loss+'</b></span><span>DTR: <b>'+dtr+'</b></span>';
+}
+['r-in','r-out','r-fc','r-drop'].forEach(id=>$(id).addEventListener('input',rCalc));
+
+/* ---- Temp log / RoR ---- */
+let tlTemps=[null,null,null], tlUnit='C';
+function tlRender(){
+  const R=$('tl-rows');
+  R.innerHTML=tlTemps.map((t,i)=>`<div class="tl-grid"><span class="tl-min">${i}:00</span><input type="number" inputmode="decimal" data-i="${i}" value="${t==null?'':t}" placeholder="°${tlUnit}"><span class="tl-ror">—</span></div>`).join('');
+  R.querySelectorAll('input').forEach(inp=>inp.addEventListener('input',()=>{
+    const v=parseFloat(inp.value);
+    tlTemps[+inp.dataset.i]=isNaN(v)?null:v;
+    tlUpdateRors(); tlChart();
+  }));
+  tlUpdateRors(); tlChart();
+}
+function tlUpdateRors(){
+  $('tl-rows').querySelectorAll('.tl-grid').forEach((row,i)=>{
+    const span=row.querySelector('.tl-ror');
+    if(i>0&&tlTemps[i]!=null&&tlTemps[i-1]!=null){
+      const d=tlTemps[i]-tlTemps[i-1];
+      span.textContent=(d>0?'+':'')+d.toFixed(1);
+      span.classList.toggle('neg',d<0);
+    }else{span.textContent='—';span.classList.remove('neg')}
+  });
+}
+function tlChart(){
+  const c=$('tl-chart');
+  const pts=tlTemps.map((t,i)=>({i,t})).filter(p=>p.t!=null);
+  if(pts.length<2){c.style.display='none';return}
+  c.style.display='block';
+  const W=c.clientWidth||340,H=160,pad=26;
+  c.width=W*2;c.height=H*2;
+  const ctx=c.getContext('2d');ctx.scale(2,2);ctx.clearRect(0,0,W,H);
+  const N=Math.max(tlTemps.length-1,1);
+  const xs=i=>pad+(W-2*pad)*(i/N);
+  const temps=pts.map(p=>p.t),tmin=Math.min(...temps),tmax=Math.max(...temps);
+  const ys=t=>H-pad-(H-2*pad)*((t-tmin)/((tmax-tmin)||1));
+  ctx.strokeStyle='#3A2F26';ctx.lineWidth=1;
+  ctx.beginPath();ctx.moveTo(pad,H-pad);ctx.lineTo(W-pad,H-pad);ctx.stroke();
+  ctx.strokeStyle='#D89A5B';ctx.lineWidth=2;ctx.beginPath();
+  pts.forEach((p,k)=>{k?ctx.lineTo(xs(p.i),ys(p.t)):ctx.moveTo(xs(p.i),ys(p.t))});ctx.stroke();
+  ctx.fillStyle='#D89A5B';
+  pts.forEach(p=>{ctx.beginPath();ctx.arc(xs(p.i),ys(p.t),2.5,0,7);ctx.fill()});
+  const rors=[];for(let i=1;i<tlTemps.length;i++){if(tlTemps[i]!=null&&tlTemps[i-1]!=null)rors.push({i,v:tlTemps[i]-tlTemps[i-1]})}
+  if(rors.length){
+    const rv=rors.map(r=>r.v),rmin=Math.min(...rv,0),rmax=Math.max(...rv,1);
+    const yr=v=>H-pad-(H-2*pad)*((v-rmin)/((rmax-rmin)||1));
+    ctx.strokeStyle='#7FB4C9';ctx.lineWidth=1.5;ctx.setLineDash([4,3]);ctx.beginPath();
+    rors.forEach((r,k)=>{k?ctx.lineTo(xs(r.i),yr(r.v)):ctx.moveTo(xs(r.i),yr(r.v))});
+    ctx.stroke();ctx.setLineDash([]);
+  }
+  ctx.fillStyle='#9C8B7A';ctx.font='10px IBM Plex Mono, monospace';
+  ctx.fillText(tmax+'°',3,ys(tmax)+3);ctx.fillText(tmin+'°',3,ys(tmin)+3);
+  ctx.fillText(N+' นาที',W-pad-24,H-pad+14);
+}
+function tlSetUnit(u){
+  if(u===tlUnit)return;
+  tlTemps=tlTemps.map(t=>t==null?null:(u==='F'?Math.round((t*9/5+32)*10)/10:Math.round(((t-32)*5/9)*10)/10));
+  tlUnit=u;
+  $('u-c').classList.toggle('on',u==='C');
+  $('u-f').classList.toggle('on',u==='F');
+  tlRender();
+}
+$('u-c').addEventListener('click',()=>tlSetUnit('C'));
+$('u-f').addEventListener('click',()=>tlSetUnit('F'));
+$('tl-add').addEventListener('click',()=>{tlTemps.push(null);tlRender();
+  const inputs=$('tl-rows').querySelectorAll('input');inputs[inputs.length-1].focus();});
+
+/* ---- Live Roast Mode ---- */
+let lvPoints=[],lvT0=null,lvInt=null,lvFcSec=null,lvRunning=false,lvLastBeep=0,lvAC=null;
+function lvBeep(){try{
+  lvAC=lvAC||new (window.AudioContext||window.webkitAudioContext)();
+  if(lvAC.state==='suspended')lvAC.resume();
+  const o=lvAC.createOscillator(),g=lvAC.createGain();
+  o.connect(g);g.connect(lvAC.destination);o.frequency.value=880;
+  g.gain.setValueAtTime(.15,lvAC.currentTime);
+  g.gain.exponentialRampToValueAtTime(.001,lvAC.currentTime+.25);
+  o.start();o.stop(lvAC.currentTime+.25);
+}catch(e){}}
+function lvElapsed(){return lvT0?Math.round((Date.now()-lvT0)/1000):0}
+function lvSlope(win){
+  const n=win.length;
+  const sx=win.reduce((s,p)=>s+p.t,0),sy=win.reduce((s,p)=>s+p.temp,0);
+  const sxy=win.reduce((s,p)=>s+p.t*p.temp,0),sx2=win.reduce((s,p)=>s+p.t*p.t,0);
+  const den=n*sx2-sx*sx;
+  return den?(n*sxy-sx*sy)/den*60:null;  // °/นาที
+}
+function lvRoRAt(k,windowSec){
+  const sub=lvPoints.slice(0,k+1);
+  if(sub.length<2)return null;
+  const latest=sub[sub.length-1].t;
+  let win=sub.filter(p=>latest-p.t<=windowSec);
+  if(win.length<2)win=sub.slice(-2);
+  return lvSlope(win);
+}
+function lvShowRoR(){
+  const el=$('lv-ror');
+  const r=lvRoRAt(lvPoints.length-1,45);
+  if(r==null){el.textContent='—';el.classList.remove('neg');return}
+  el.textContent=(r>=0?'↑ +':'↓ ')+r.toFixed(1);
+  el.classList.toggle('neg',r<0);
+}
+function lvTick(){
+  const e=lvElapsed();
+  $('lv-timer').textContent=fmtSec(e);
+  const gap=lvFcSec!=null?10:15;
+  if(e>0&&e-lvLastBeep>=gap){
+    lvLastBeep=e;lvBeep();
+    $('lv-timer').classList.add('flash');
+    setTimeout(()=>$('lv-timer').classList.remove('flash'),600);
+    $('lv-temp').focus();
+  }
+}
+function lvSyncMinutes(){
+  if(lvPoints.length<1)return;
+  const mins=Math.floor(lvPoints[lvPoints.length-1].t/60);
+  const arr=[];
+  for(let m=0;m<=Math.max(mins,2);m++){
+    const sec=m*60;let val=null;
+    for(let k=0;k<lvPoints.length;k++){
+      if(lvPoints[k].t===sec){val=lvPoints[k].temp;break}
+      if(lvPoints[k].t>sec){
+        if(k===0)break;
+        const a=lvPoints[k-1],b=lvPoints[k];
+        val=Math.round((a.temp+(b.temp-a.temp)*(sec-a.t)/(b.t-a.t))*10)/10;
+        break;
+      }
+    }
+    arr.push(val);
+  }
+  tlTemps=arr;tlRender();
+}
+function lvChart(){
+  const c=$('lv-chart');
+  if(lvPoints.length<2){c.style.display='none';return}
+  c.style.display='block';
+  const W=c.clientWidth||340,H=170,pad=28;
+  c.width=W*2;c.height=H*2;
+  const ctx=c.getContext('2d');ctx.scale(2,2);ctx.clearRect(0,0,W,H);
+  const maxT=Math.max(lvPoints[lvPoints.length-1].t,60);
+  const xs=t=>pad+(W-2*pad)*(t/maxT);
+  const temps=lvPoints.map(p=>p.temp),tmin=Math.min(...temps),tmax=Math.max(...temps);
+  const ys=t=>H-pad-(H-2*pad)*((t-tmin)/((tmax-tmin)||1));
+  ctx.strokeStyle='#3A2F26';ctx.lineWidth=1;
+  ctx.beginPath();ctx.moveTo(pad,H-pad);ctx.lineTo(W-pad,H-pad);ctx.stroke();
+  if(lvFcSec!=null){
+    ctx.strokeStyle='#C9B36B';ctx.setLineDash([2,3]);ctx.beginPath();
+    ctx.moveTo(xs(lvFcSec),pad);ctx.lineTo(xs(lvFcSec),H-pad);ctx.stroke();ctx.setLineDash([]);
+    ctx.fillStyle='#C9B36B';ctx.font='9px IBM Plex Mono, monospace';ctx.fillText('FC',xs(lvFcSec)+3,pad+8);
+  }
+  ctx.strokeStyle='#D89A5B';ctx.lineWidth=2;ctx.beginPath();
+  lvPoints.forEach((p,k)=>{k?ctx.lineTo(xs(p.t),ys(p.temp)):ctx.moveTo(xs(p.t),ys(p.temp))});ctx.stroke();
+  ctx.fillStyle='#D89A5B';
+  lvPoints.forEach(p=>{ctx.beginPath();ctx.arc(xs(p.t),ys(p.temp),2.5,0,7);ctx.fill()});
+  const rors=[];
+  for(let k=1;k<lvPoints.length;k++){const v=lvRoRAt(k,45);if(v!=null)rors.push({t:lvPoints[k].t,v})}
+  if(rors.length>1){
+    const rv=rors.map(r=>r.v),rmin=Math.min(...rv,0),rmax=Math.max(...rv,1);
+    const yr=v=>H-pad-(H-2*pad)*((v-rmin)/((rmax-rmin)||1));
+    ctx.strokeStyle='#7FB4C9';ctx.lineWidth=1.5;ctx.setLineDash([4,3]);ctx.beginPath();
+    rors.forEach((r,k)=>{k?ctx.lineTo(xs(r.t),yr(r.v)):ctx.moveTo(xs(r.t),yr(r.v))});
+    ctx.stroke();ctx.setLineDash([]);
+  }
+  ctx.fillStyle='#9C8B7A';ctx.font='10px IBM Plex Mono, monospace';
+  ctx.fillText(tmax+'°',3,ys(tmax)+3);ctx.fillText(tmin+'°',3,ys(tmin)+3);
+  ctx.fillText(fmtSec(maxT),W-pad-16,H-pad+14);
+  // จุดปรับไฟ/ลม (ข้ามจุดแรกที่เป็นค่าตั้งต้น)
+  ctx.font='8px IBM Plex Mono, monospace';
+  lvCtl.forEach((ev,k)=>{
+    if(k===0)return;
+    const x=xs(ev.t);
+    ctx.strokeStyle='#8FBF7F';ctx.beginPath();
+    ctx.moveTo(x,H-pad);ctx.lineTo(x,H-pad-7);ctx.stroke();
+    ctx.fillStyle='#8FBF7F';
+    const yLbl=(k%2)?H-pad-11:H-pad-20;   // สลับสูงต่ำกันไม่ให้ทับ
+    ctx.fillText(shortGasEv(ev)+'/A'+ev.air,x-14,yLbl);
+  });
+}
+const GAS_CFG={
+  pct:{step:5,min:0,max:100,def:70,fmt:v=>v+'%',short:v=>'G'+v},
+  lv:{step:1,min:0,max:10,def:3,fmt:v=>'Lv '+v,short:v=>'GL'+v},
+  kpa:{step:0.5,min:0,max:20,def:3,fmt:v=>(+v).toFixed(1)+' kPa',short:v=>'G'+(+v).toFixed(1)}
+};
+let lvGasMode='pct',lvGas=70,lvAir=50,lvCtl=[],lvCtlTO=null;
+function fmtGasEv(ev){return GAS_CFG[ev.gasMode||'pct'].fmt(+ev.gas)}
+function shortGasEv(ev){return GAS_CFG[ev.gasMode||'pct'].short(+ev.gas)}
+function lvCtlShow(){
+  $('lv-gas').textContent=GAS_CFG[lvGasMode].fmt(lvGas);
+  document.querySelectorAll('.lv-air-seg button').forEach(x=>x.classList.toggle('on',+x.dataset.a===lvAir));
+}
+function lvCtlQueue(){
+  if(!lvRunning)return;  // ก่อนกด Start = ตั้งค่าเริ่มต้นเฉยๆ ยังไม่บันทึก
+  clearTimeout(lvCtlTO);
+  lvCtlTO=setTimeout(()=>{   // รอ 1.2 วิ ให้ปรับจบก่อน แล้วบันทึกครั้งเดียว
+    lvCtl.push({t:lvElapsed(),gas:lvGas,gasMode:lvGasMode,air:lvAir});
+    toast('⏱ '+fmtSec(lvElapsed())+' — ไฟ '+GAS_CFG[lvGasMode].fmt(lvGas)+' / ลม '+lvAir+'%');
+    lvChart();
+  },1200);
+}
+document.querySelectorAll('.lv-step button').forEach(b=>b.addEventListener('click',()=>{
+  const c=GAS_CFG[lvGasMode];
+  lvGas=Math.min(c.max,Math.max(c.min,Math.round((lvGas+(+b.dataset.d)*c.step)*10)/10));
+  lvCtlShow();lvCtlQueue();
+}));
+document.querySelectorAll('.lv-air-seg button').forEach(b=>b.addEventListener('click',()=>{
+  lvAir=+b.dataset.a;lvCtlShow();lvCtlQueue();
+}));
+$('lv-gasmode').addEventListener('change',()=>{
+  lvGasMode=$('lv-gasmode').value;
+  lvGas=GAS_CFG[lvGasMode].def;
+  lvCtlShow();
+  store.save('gasmode',lvGasMode);
+});
+lvCtlShow();
+$('lv-start').addEventListener('click',()=>{
+  const v=parseFloat($('lv-temp').value);
+  if(isNaN(v)){toast('กรอกอุณหภูมิ Charge ก่อนกด Start');$('lv-temp').focus();return}
+  lvPoints=[{t:0,temp:v}];lvT0=Date.now();lvFcSec=null;lvLastBeep=0;lvRunning=true;
+  lvCtl=[{t:0,gas:lvGas,gasMode:lvGasMode,air:lvAir}];
+  $('r-charge').value=v;$('lv-temp').value='';
+  $('lv-start').disabled=true;
+  $('lv-fc').disabled=false;$('lv-fc').textContent='FC';
+  $('lv-drop').disabled=false;
+  $('lv-state').textContent='กำลังคั่ว · charge '+v+'°';
+  lvBeep();
+  clearInterval(lvInt);lvInt=setInterval(lvTick,250);
+  lvShowRoR();lvChart();$('lv-temp').focus();
+});
+$('lv-log').addEventListener('click',()=>{
+  if(!lvRunning){toast('กด Start ก่อน');return}
+  const v=parseFloat($('lv-temp').value);
+  if(isNaN(v)){$('lv-temp').focus();return}
+  lvPoints.push({t:lvElapsed(),temp:v});
+  $('lv-temp').value='';
+  lvShowRoR();lvChart();lvSyncMinutes();
+  $('lv-temp').focus();
+});
+$('lv-temp').addEventListener('keydown',e=>{
+  if(e.key==='Enter'){e.preventDefault();lvRunning?$('lv-log').click():$('lv-start').click()}
+});
+$('lv-fc').addEventListener('click',()=>{
+  if(!lvRunning)return;
+  lvFcSec=lvElapsed();
+  $('r-fc').value=fmtSec(lvFcSec);
+  $('lv-fc').textContent='FC '+fmtSec(lvFcSec);
+  $('lv-fc').disabled=true;
+  toast('First crack @ '+fmtSec(lvFcSec)+' ✓ เตือนถี่ขึ้นทุก 10 วิ');
+  rCalc();lvChart();
+});
+$('lv-drop').addEventListener('click',()=>{
+  if(!lvRunning)return;
+  const e=lvElapsed();
+  const v=parseFloat($('lv-temp').value);
+  if(!isNaN(v)){lvPoints.push({t:e,temp:v});$('lv-temp').value='';$('r-droptemp').value=v}
+  else if(lvPoints.length){$('r-droptemp').value=lvPoints[lvPoints.length-1].temp}
+  clearInterval(lvInt);lvRunning=false;
+  $('lv-timer').textContent=fmtSec(e);
+  $('r-drop').value=fmtSec(e);
+  $('lv-state').textContent='จบการคั่ว @ '+fmtSec(e);
+  $('lv-fc').disabled=true;$('lv-drop').disabled=true;
+  $('lv-start').disabled=false;$('lv-start').textContent='▶ Start ใหม่';
+  lvSyncMinutes();lvShowRoR();lvChart();rCalc();
+  toast('Drop @ '+fmtSec(e)+' — ข้อมูลเติมลงฟอร์มแล้ว กด "บันทึกการคั่ว" ได้เลย');
+});
+function lvReset(){
+  clearInterval(lvInt);lvPoints=[];lvT0=null;lvFcSec=null;lvRunning=false;lvLastBeep=0;
+  lvCtl=[];clearTimeout(lvCtlTO);
+  $('lv-timer').textContent='0:00';
+  $('lv-ror').textContent='—';$('lv-ror').classList.remove('neg');
+  $('lv-temp').value='';
+  $('lv-start').disabled=false;$('lv-start').textContent='▶ Start';
+  $('lv-fc').disabled=true;$('lv-fc').textContent='FC';
+  $('lv-drop').disabled=true;
+  $('lv-state').textContent='พร้อมเริ่ม';
+  $('lv-chart').style.display='none';
+}
+$('r-save').addEventListener('click',()=>setTimeout(lvReset,150));
+
+function rRender(){
+  const L=$('r-list'); $('r-count').textContent=DB.roasts.length?DB.roasts.length+' รายการ':'';
+  if(!DB.roasts.length){L.innerHTML='<div class="empty">ยังไม่มีบันทึก</div>';return}
+  L.innerHTML=DB.roasts.map((r,idx)=>`<div class="rec">
+    <div class="rec-top"><span class="rec-title">${esc(r.bean)||'(ไม่ระบุชื่อ)'}</span><span class="rec-date">${r.date}</span></div>
+    <div class="rec-body">${r.inW||'—'}g → ${r.outW||'—'}g · loss <b>${r.loss||'—'}</b> · FC ${esc(r.fc)||'—'} · drop ${esc(r.drop)||'—'} @${r.dropTemp||'—'}°C · DTR <b>${r.dtr||'—'}</b> · ${esc(r.level)}${r.rorAvg?' · RoR เฉลี่ย <b>'+r.rorAvg+'°/นาที</b> ('+(r.tempLog||[]).filter(t=>t!=null).length+' จุด)':''}${(r.controlLog&&r.controlLog.length>1)?' · 🔥💨 ปรับ '+(r.controlLog.length-1)+' ครั้ง (เริ่ม '+shortGasEv(r.controlLog[0])+'/A'+r.controlLog[0].air+')':''}${r.note?'<br>📝 '+esc(r.note):''}</div>
+    <button class="rec-del" data-i="${idx}">ลบ</button></div>`).join('');
+  L.querySelectorAll('.rec-del').forEach(b=>b.addEventListener('click',async()=>{
+    if(confirm('ลบบันทึกนี้?')){DB.roasts.splice(+b.dataset.i,1);await store.save('roasts',DB.roasts);rRender()}
+  }));
+}
+$('r-save').addEventListener('click',async()=>{
+  const i=parseFloat($('r-in').value),o=parseFloat($('r-out').value);
+  const fc=parseMinSec($('r-fc').value),dr=parseMinSec($('r-drop').value);
+  const temps=tlTemps.slice();
+  while(temps.length&&temps[temps.length-1]==null)temps.pop();
+  const diffs=[];for(let k=1;k<temps.length;k++){if(temps[k]!=null&&temps[k-1]!=null)diffs.push(temps[k]-temps[k-1])}
+  const rorAvg=diffs.length?(diffs.reduce((a,b)=>a+b,0)/diffs.length).toFixed(1):'';
+  DB.roasts.unshift({
+    date:$('r-date').value, bean:$('r-bean').value, inW:$('r-in').value, outW:$('r-out').value,
+    charge:$('r-charge').value, fc:$('r-fc').value, drop:$('r-drop').value, dropTemp:$('r-droptemp').value,
+    level:$('r-level').value, note:$('r-note').value,
+    loss:(i>0&&o>0)?((i-o)/i*100).toFixed(1)+'%':'',
+    dtr:(fc&&dr&&dr>fc)?((dr-fc)/dr*100).toFixed(1)+'%':'',
+    tempLog:temps, unit:tlUnit, rorAvg,
+    liveLog:lvPoints.length?lvPoints.slice():undefined,
+    controlLog:lvCtl.length?lvCtl.slice():undefined
+  });
+  await store.save('roasts',DB.roasts); rRender(); toast('บันทึกการคั่วแล้ว ✓');
+  ['r-bean','r-in','r-out','r-charge','r-fc','r-drop','r-droptemp','r-note'].forEach(id=>$(id).value='');
+  tlTemps=[null,null,null]; tlRender(); rCalc();
+});
+$('r-export').addEventListener('click',()=>{
+  if(!DB.roasts.length)return toast('ยังไม่มีข้อมูล');
+  dlCSV('roast-log.csv',[['วันที่','เมล็ด','เข้า(g)','ออก(g)','Loss','Charge','FirstCrack','Drop','DropTemp','DTR','ระดับ','หน่วย','RoR เฉลี่ย','อุณหภูมิรายนาที','RoR รายนาที','ไฟ/ลม (Gas/Air)','โน้ต'],
+    ...DB.roasts.map(r=>{
+      const tl=(r.tempLog||[]).map((t,i)=>t==null?'':('นาที '+i+' = '+t)).filter(Boolean).join(' | ');
+      const rr=(r.tempLog||[]).map((t,i)=>(i>0&&t!=null&&r.tempLog[i-1]!=null)?('นาที '+i+' = '+(t-r.tempLog[i-1]).toFixed(1)):'').filter(Boolean).join(' | ');
+      const cl=(r.controlLog||[]).map(e=>fmtSec(e.t)+' ไฟ '+fmtGasEv(e)+' / ลม '+e.air+'%').join(' | ');
+      return [r.date,r.bean,r.inW,r.outW,r.loss,r.charge,r.fc,r.drop,r.dropTemp,r.dtr,r.level,r.unit?'°'+r.unit:'',r.rorAvg||'',tl,rr,cl,r.note]
+    })]);
+});
+
+/* ---------- CUPPING ---------- */
+const CATS=[['fragrance','Fragrance/Aroma'],['flavor','Flavor'],['after','Aftertaste'],['acidity','Acidity'],['body','Body'],['balance','Balance'],['uniform','Uniformity'],['clean','Clean Cup'],['sweet','Sweetness'],['overall','Overall']];
+$('c-sliders').innerHTML=CATS.map(([k,n])=>`<div class="slider-row"><label>${n}</label><input type="range" id="cs-${k}" min="6" max="10" step="0.25" value="6"><output id="co-${k}">6.00</output></div>`).join('');
+function cTotal(){
+  let t=0; CATS.forEach(([k])=>{const v=parseFloat($('cs-'+k).value);t+=v;$('co-'+k).textContent=v.toFixed(2)});
+  $('c-total').textContent=t.toFixed(2);
+}
+CATS.forEach(([k])=>$('cs-'+k).addEventListener('input',cTotal)); cTotal();
+
+function cRender(){
+  const L=$('c-list'); $('c-count').textContent=DB.cups.length?DB.cups.length+' รายการ':'';
+  if(!DB.cups.length){L.innerHTML='<div class="empty">ยังไม่มีบันทึก</div>';return}
+  L.innerHTML=DB.cups.map((c,idx)=>`<div class="rec">
+    <div class="rec-top"><span class="rec-title">${esc(c.sample)||'(ไม่ระบุชื่อ)'}</span><span class="rec-date">${c.date}</span></div>
+    <div class="rec-body">คะแนนรวม <b>${c.total}</b> · Flavor ${c.scores.flavor} · Acidity ${c.scores.acidity} · Body ${c.scores.body}${c.note?'<br>📝 '+esc(c.note):''}</div>
+    <button class="rec-del" data-i="${idx}">ลบ</button></div>`).join('');
+  L.querySelectorAll('.rec-del').forEach(b=>b.addEventListener('click',async()=>{
+    if(confirm('ลบบันทึกนี้?')){DB.cups.splice(+b.dataset.i,1);await store.save('cups',DB.cups);cRender()}
+  }));
+}
+$('c-save').addEventListener('click',async()=>{
+  const scores={}; let t=0;
+  CATS.forEach(([k])=>{const v=parseFloat($('cs-'+k).value);scores[k]=v.toFixed(2);t+=v});
+  DB.cups.unshift({date:$('c-date').value,sample:$('c-sample').value,scores,total:t.toFixed(2),note:$('c-note').value});
+  await store.save('cups',DB.cups); cRender(); toast('บันทึกผล Cupping แล้ว ✓');
+  $('c-sample').value='';$('c-note').value='';
+  CATS.forEach(([k])=>$('cs-'+k).value=6); cTotal();
+});
+$('c-export').addEventListener('click',()=>{
+  if(!DB.cups.length)return toast('ยังไม่มีข้อมูล');
+  dlCSV('cupping-log.csv',[['วันที่','ตัวอย่าง',...CATS.map(c=>c[1]),'รวม','โน้ต'],
+    ...DB.cups.map(c=>[c.date,c.sample,...CATS.map(([k])=>c.scores[k]),c.total,c.note])]);
+});
+
+/* ---------- ESPRESSO ---------- */
+let eVerdict='';
+function eCalc(){
+  const d=parseFloat($('e-dose').value),y=parseFloat($('e-yield').value),t=parseFloat($('e-time').value);
+  let ratio='—',flow='—';
+  if(d>0&&y>0)ratio='1:'+(y/d).toFixed(2);
+  if(y>0&&t>0)flow=(y/t).toFixed(2);
+  $('e-calc').innerHTML='<span>Ratio: <b>'+ratio+'</b></span><span>Flow: <b>'+flow+'</b> g/s</span>';
+}
+['e-dose','e-yield','e-time'].forEach(id=>$(id).addEventListener('input',eCalc));
+document.querySelectorAll('.v-btn').forEach(b=>b.addEventListener('click',()=>{
+  document.querySelectorAll('.v-btn').forEach(x=>x.className='v-btn');
+  eVerdict=b.dataset.v;
+  b.classList.add(eVerdict==='เปรี้ยว'?'on-sour':eVerdict==='สมดุล'?'on-ok':'on-bitter');
+}));
+function eRender(){
+  const L=$('e-list'); $('e-count').textContent=DB.shots.length?DB.shots.length+' shot':'';
+  if(!DB.shots.length){L.innerHTML='<div class="empty">ยังไม่มีบันทึก</div>';return}
+  L.innerHTML=DB.shots.map((s,idx)=>`<div class="rec">
+    <div class="rec-top"><span class="rec-title">${esc(s.bean)||'(ไม่ระบุชื่อ)'}</span><span class="rec-date">${s.date}</span></div>
+    <div class="rec-body">${s.dose||'—'}g → ${s.yield||'—'}g ใน ${s.time||'—'} วิ · ratio <b>${s.ratio||'—'}</b> · บด ${esc(s.grind)||'—'} · ${s.temp||'—'}°C · <b>${esc(s.verdict)||'—'}</b>${s.note?'<br>📝 '+esc(s.note):''}</div>
+    <button class="rec-del" data-i="${idx}">ลบ</button></div>`).join('');
+  L.querySelectorAll('.rec-del').forEach(b=>b.addEventListener('click',async()=>{
+    if(confirm('ลบบันทึกนี้?')){DB.shots.splice(+b.dataset.i,1);await store.save('shots',DB.shots);eRender()}
+  }));
+}
+$('e-save').addEventListener('click',async()=>{
+  const d=parseFloat($('e-dose').value),y=parseFloat($('e-yield').value);
+  DB.shots.unshift({
+    date:$('e-date').value,bean:$('e-bean').value,dose:$('e-dose').value,yield:$('e-yield').value,
+    time:$('e-time').value,grind:$('e-grind').value,temp:$('e-temp').value,
+    ratio:(d>0&&y>0)?'1:'+(y/d).toFixed(2):'',verdict:eVerdict,note:$('e-note').value
+  });
+  await store.save('shots',DB.shots); eRender(); toast('บันทึก shot แล้ว ✓');
+  ['e-yield','e-time','e-note'].forEach(id=>$(id).value='');
+  document.querySelectorAll('.v-btn').forEach(x=>x.className='v-btn'); eVerdict=''; eCalc();
+});
+$('e-export').addEventListener('click',()=>{
+  if(!DB.shots.length)return toast('ยังไม่มีข้อมูล');
+  dlCSV('espresso-log.csv',[['วันที่','เมล็ด','Dose(g)','Yield(g)','เวลา(วิ)','Ratio','เบอร์บด','Temp(°C)','ผลรส','โน้ต'],
+    ...DB.shots.map(s=>[s.date,s.bean,s.dose,s.yield,s.time,s.ratio,s.grind,s.temp,s.verdict,s.note])]);
+});
+
+/* ---------- init ---------- */
+(async()=>{
+  DB.roasts=await store.load('roasts');
+  DB.cups=await store.load('cups');
+  DB.shots=await store.load('shots');
+  const gm=await store.load('gasmode');
+  if(typeof gm==='string'&&GAS_CFG[gm]){lvGasMode=gm;$('lv-gasmode').value=gm;lvGas=GAS_CFG[gm].def;lvCtlShow()}
+  rRender();cRender();eRender();rCalc();eCalc();tlRender();
+})();
+</script>
+</body>
+</html>
